@@ -1,0 +1,36 @@
+---
+title: "Hello World"
+format: html
+editor: visual
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+```
+
+You can add options to executable code like this
+
+```{r}
+
+library (tidyverse, quietly = TRUE)
+library (palmerpenguins)
+## echo: false
+
+penguins |>
+  ggplot(aes(x = flipper_length_mm, y = bill_depth_mm)) + 
+  geom_point(aes(color = species)) + 
+  scale_color_manual(values = c("darkorange", "purple", "cyan4")) + 
+  labs(x = "Flipper Length in mm", y = "Bill Depth in mm", title = "Flipper length versus Bill Depth")
+
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
